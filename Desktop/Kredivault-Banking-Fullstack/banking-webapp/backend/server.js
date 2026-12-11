@@ -10,7 +10,10 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'kredivault-secure-key-2026';
 
-app.use(cors());
+app.use(cors({
+    origin: 'https://vault.kredivault.com',
+    credentials: true
+}));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
